@@ -93,3 +93,25 @@ Based on the snippets from the [Vue 3 VS Code Snippets](https://marketplace.visu
 | `vbeforerouteenter`  | Vue Router component guards `beforeRouteEnter`  |
 | `vbeforerouteupdate` | Vue Router component guards `beforeRouteUpdate` |
 | `vbeforerouteleave`  | Vue Router component guards `beforeRouteLeave`  |
+
+### Pinia
+
+Available in `.ts / .js` files:
+
+| Snippet          | Purpose                                                  |
+| ---------------- | -------------------------------------------------------- |
+| `vpinia-setup`   | Setup store (Composition API style)                      |
+| `vpinia-options` | Options store with `state`, `getters` and `actions`      |
+| `vpinia-create`  | Create Pinia instance and install it into the app        |
+| `vpinia-hmr`     | Hot module replacement for a store (`acceptHMRUpdate`)   |
+| `vpinia-plugin`  | Pinia plugin                                             |
+
+Available in `.vue` and `.ts / .js` files:
+
+| Snippet              | Purpose                                       |
+| -------------------- | --------------------------------------------- |
+| `vpinia-use`         | Use a store                                   |
+| `vpinia-storetorefs` | Destructure store with `storeToRefs`          |
+| `vpinia-patch`       | `$patch` with a function                      |
+| `vpinia-subscribe`   | Subscribe to state changes with `$subscribe`  |
+| `vpinia-onaction`    | Subscribe to actions with `$onAction`         |

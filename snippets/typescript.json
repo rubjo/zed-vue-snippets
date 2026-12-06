@@ -10,5 +10,126 @@
       "}"
     ],
     "description": "Generic Vue composable"
+  },
+  "Pinia Setup Store": {
+    "prefix": "vpinia-setup",
+    "body": [
+      "import { defineStore } from 'pinia';",
+      "import { computed, ref } from 'vue';",
+      "",
+      "export const use${1:Name}Store = defineStore('${2:storeId}', () => {",
+      "\tconst ${3:count} = ref<${4:number}>(${5:0});",
+      "\tconst ${6:doubleCount} = computed(() => ${3:count}.value * 2);",
+      "",
+      "\tfunction ${7:increment}() {",
+      "\t\t${3:count}.value++;${0}",
+      "\t}",
+      "",
+      "\treturn { ${3:count}, ${6:doubleCount}, ${7:increment} };",
+      "});"
+    ],
+    "description": "Pinia setup store (Composition API style)"
+  },
+  "Pinia Options Store": {
+    "prefix": "vpinia-options",
+    "body": [
+      "import { defineStore } from 'pinia';",
+      "",
+      "interface ${1:Name}State {",
+      "\t${3:count}: ${4:number};",
+      "}",
+      "",
+      "export const use${1:Name}Store = defineStore('${2:storeId}', {",
+      "\tstate: (): ${1:Name}State => ({",
+      "\t\t${3:count}: ${5:0},",
+      "\t}),",
+      "\tgetters: {",
+      "\t\t${6:doubleCount}: (state) => state.${3:count} * 2,",
+      "\t},",
+      "\tactions: {",
+      "\t\t${7:increment}() {",
+      "\t\t\tthis.${3:count}++;${0}",
+      "\t\t},",
+      "\t},",
+      "});"
+    ],
+    "description": "Pinia options store (state, getters, actions)"
+  },
+  "Pinia Create": {
+    "prefix": "vpinia-create",
+    "body": [
+      "import { createPinia } from 'pinia';",
+      "",
+      "const pinia = createPinia();",
+      "${1:app}.use(pinia);"
+    ],
+    "description": "Create Pinia instance and install it into the app"
+  },
+  "Pinia HMR": {
+    "prefix": "vpinia-hmr",
+    "body": [
+      "if (import.meta.hot) {",
+      "\timport.meta.hot.accept(acceptHMRUpdate(${1:useStore}, import.meta.hot));",
+      "}"
+    ],
+    "description": "Pinia hot module replacement for a store (import acceptHMRUpdate from 'pinia')"
+  },
+  "Pinia Plugin": {
+    "prefix": "vpinia-plugin",
+    "body": [
+      "import type { PiniaPluginContext } from 'pinia';",
+      "",
+      "export function ${1:myPiniaPlugin}({ store }: PiniaPluginContext) {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Pinia plugin"
+  },
+  "Pinia Use Store": {
+    "prefix": "vpinia-use",
+    "body": [
+      "const ${1:name}Store = use${2:Name}Store();"
+    ],
+    "description": "Use a Pinia store"
+  },
+  "Pinia storeToRefs": {
+    "prefix": "vpinia-storetorefs",
+    "body": [
+      "const { ${2:state} } = storeToRefs(${1:store});"
+    ],
+    "description": "Destructure Pinia store state and getters keeping reactivity"
+  },
+  "Pinia $patch": {
+    "prefix": "vpinia-patch",
+    "body": [
+      "${1:store}.\\$patch((state) => {",
+      "\t${0}",
+      "});"
+    ],
+    "description": "Pinia store $patch with a function"
+  },
+  "Pinia $subscribe": {
+    "prefix": "vpinia-subscribe",
+    "body": [
+      "${1:store}.\\$subscribe((mutation, state) => {",
+      "\t${0}",
+      "});"
+    ],
+    "description": "Subscribe to Pinia store state changes"
+  },
+  "Pinia $onAction": {
+    "prefix": "vpinia-onaction",
+    "body": [
+      "${1:store}.\\$onAction(({ name, args, after, onError }) => {",
+      "\t${2}",
+      "\tafter((result) => {",
+      "\t\t${0}",
+      "\t});",
+      "\tonError((error) => {",
+      "\t\t",
+      "\t});",
+      "});"
+    ],
+    "description": "Subscribe to Pinia store actions"
   }
 }
