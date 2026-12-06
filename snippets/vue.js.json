@@ -314,6 +314,49 @@
     ],
     "description": "Vue Router route with per route code-splitting"
   },
+  "Pinia Use Store": {
+    "prefix": "vpinia-use",
+    "body": ["const ${1:name}Store = use${2:Name}Store();"],
+    "description": "Use a Pinia store"
+  },
+  "Pinia storeToRefs": {
+    "prefix": "vpinia-storetorefs",
+    "body": ["const { ${2:state} } = storeToRefs(${1:store});"],
+    "description": "Destructure Pinia store state and getters keeping reactivity"
+  },
+  "Pinia $patch": {
+    "prefix": "vpinia-patch",
+    "body": [
+      "${1:store}.\\$patch((state) => {",
+      "\t${0}",
+      "});"
+    ],
+    "description": "Pinia store $patch with a function"
+  },
+  "Pinia $subscribe": {
+    "prefix": "vpinia-subscribe",
+    "body": [
+      "${1:store}.\\$subscribe((mutation, state) => {",
+      "\t${0}",
+      "});"
+    ],
+    "description": "Subscribe to Pinia store state changes"
+  },
+  "Pinia $onAction": {
+    "prefix": "vpinia-onaction",
+    "body": [
+      "${1:store}.\\$onAction(({ name, args, after, onError }) => {",
+      "\t${2}",
+      "\tafter((result) => {",
+      "\t\t${0}",
+      "\t});",
+      "\tonError((error) => {",
+      "\t\t",
+      "\t});",
+      "});"
+    ],
+    "description": "Subscribe to Pinia store actions"
+  },
   "Vue Ref": {
     "prefix": "vref",
     "body": ["const ${1:name} = ref(${2:initialValue})"],
